@@ -1,16 +1,5 @@
-// ===================================================================
-// FOODBRIDGE — ADVANCED FRONTEND CONTROLLER (2026)
-// Features: Leaflet Interactive Map, Top 10 Lucknow NGOs, Top 10 Dharamshalas,
-// Advanced Dropdowns, ID Proof & NGO Verification, 5-Stage Pickup Tracker,
-// and Internal Admin Passcode Gate.
-// ===================================================================
-
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "foodbridge_production_demo_2026";
-
-// ===================================================================
-// 1. DATA SOURCES: TOP 10 NGOS & TOP 10 DHARAMSHALAS IN LUCKNOW
-// ===================================================================
 
 const topLucknowNGOs = [
   {
@@ -328,7 +317,6 @@ const topLucknowDharamshalas = [
   }
 ];
 
-// Sample Surplus Food Listings with Real Photography
 const sampleFoods = [
   {
     id: "f1",
@@ -434,12 +422,7 @@ const sampleFoods = [
   }
 ];
 
-// Combine all organizations into a single master directory
 const allDirectory = [...topLucknowNGOs, ...topLucknowDharamshalas];
-
-// ===================================================================
-// 2. STATE PERSISTENCE & INITIALIZATION
-// ===================================================================
 
 function loadAppData() {
   try {
@@ -464,7 +447,7 @@ function loadAppData() {
         assignedOrg: "Roti Bank (AIBRT Lucknow)",
         assignedOrgType: "NGO",
         requester: "Sevadar Harpreet Singh",
-        stage: 3, // 1: Created, 2: Confirmed, 3: En Route, 4: Collected, 5: Delivered
+        stage: 3,
         stageName: "Volunteer En Route",
         volunteerName: "Amit Verma (Cargo E-Rickshaw #UP-32-ER-441)",
         volunteerPhone: "+91 98391 88220",
@@ -562,15 +545,10 @@ function getUrgency(item) {
   return { label: `Safe (${hrs.toFixed(0)}h left)`, className: "safe", score: 10 };
 }
 
-// ===================================================================
-// 3. LEAFLET INTERACTIVE MAP SYSTEM
-// ===================================================================
-
 function initInteractiveMap() {
   const mapEl = $("leafletMap");
   if (!mapEl || typeof L === "undefined") return;
 
-  // Center on Lucknow [26.8467, 80.9462]
   leafletMap = L.map("leafletMap", {
     scrollWheelZoom: false
   }).setView([26.8480, 80.9400], 12);
@@ -586,11 +564,9 @@ function initInteractiveMap() {
 function renderMapMarkers() {
   if (!leafletMap || typeof L === "undefined") return;
 
-  // Clear existing markers
   mapMarkers.forEach((m) => leafletMap.removeLayer(m));
   mapMarkers = [];
 
-  // Custom marker creators (Clean geometric pins, no cartoon emojis)
   const createIcon = (colorHex, label) => {
     return L.divIcon({
       className: "custom-leaflet-marker",
@@ -618,7 +594,6 @@ function renderMapMarkers() {
   const ngoIcon = createIcon("#d97706", "NGO");
   const dhIcon = createIcon("#7c3aed", "DH");
 
-  // Plot available surplus foods
   appState.foods.forEach((f) => {
     if (f.coords && f.coords.length === 2) {
       const marker = L.marker(f.coords, { icon: foodIcon }).addTo(leafletMap);
@@ -635,7 +610,6 @@ function renderMapMarkers() {
     }
   });
 
-  // Plot Top 10 NGOs
   topLucknowNGOs.forEach((ngo) => {
     if (ngo.coords && ngo.coords.length === 2) {
       const marker = L.marker(ngo.coords, { icon: ngoIcon }).addTo(leafletMap);
@@ -652,7 +626,6 @@ function renderMapMarkers() {
     }
   });
 
-  // Plot Top 10 Dharamshalas
   topLucknowDharamshalas.forEach((dh) => {
     if (dh.coords && dh.coords.length === 2) {
       const marker = L.marker(dh.coords, { icon: dhIcon }).addTo(leafletMap);
@@ -676,10 +649,6 @@ function focusOnMap(lat, lng, name) {
   $("map-section")?.scrollIntoView({ behavior: "smooth" });
   showToast(`Focusing map on: ${name}`);
 }
-
-// ===================================================================
-// 4. AVAILABLE SURPLUS FOOD LISTINGS & FILTERS
-// ===================================================================
 
 function renderFoodCards() {
   const search = $("foodSearch")?.value.toLowerCase().trim() || "";
@@ -791,15 +760,10 @@ function renderFoodCards() {
   updateStats();
 }
 
-// Bind event listeners for food filter changes
 ["foodSearch", "foodCity", "foodLocality", "foodType", "foodSort"].forEach((id) => {
   $(id)?.addEventListener("input", renderFoodCards);
   $(id)?.addEventListener("change", renderFoodCards);
 });
-
-// ===================================================================
-// 5. NGO & DHARAMSHALA DIRECTORY MODULE
-// ===================================================================
 
 function renderDirectory() {
   const search = $("dirSearch")?.value.toLowerCase().trim() || "";
@@ -888,15 +852,10 @@ function renderDirectory() {
   $(id)?.addEventListener("change", renderDirectory);
 });
 
-// ===================================================================
-// 6. ENHANCED DONATION FORM & ID VERIFICATION
-// ===================================================================
-
 function initDonationForm() {
   const form = $("donationForm");
   if (!form) return;
 
-  // Set default times (prepared = now, collect deadline = +4 hours)
   const now = new Date();
   const later = new Date(Date.now() + 4 * 3600000);
   const toLocalIso = (d) => {
@@ -909,7 +868,6 @@ function initDonationForm() {
   if (prepInput) prepInput.value = toLocalIso(now);
   if (deadInput) deadInput.value = toLocalIso(later);
 
-  // ID Type change hint helper
   const idTypeSelect = $("donorIdType");
   const idNumInput = $("donorIdNumber");
   const idHint = $("idFormatHint");
@@ -931,7 +889,6 @@ function initDonationForm() {
     }
   });
 
-  // NGO Registration verification live check
   const verifyBtn = $("verifyDarpanBtn");
   const ngoRegInput = $("ngoRegNumber");
   const verifyResult = $("darpanVerifyResult");
@@ -945,7 +902,7 @@ function initDonationForm() {
 
     verifyResult.innerHTML = `<span style="color:#d97706;">🔍 Querying NITI Aayog NGO-Darpan Registry...</span>`;
     setTimeout(() => {
-      // Simulate live check
+
       const isKnown = topLucknowNGOs.some((n) => n.darpanId.toUpperCase() === reg) || reg.startsWith("UP/");
       if (isKnown) {
         verifyResult.innerHTML = `
@@ -965,7 +922,6 @@ function initDonationForm() {
     }, 700);
   });
 
-  // Handle Form Submission
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -996,12 +952,10 @@ function initDonationForm() {
       return;
     }
 
-    // Mask ID Number for privacy (e.g., show only last 4 characters)
     const maskedId = donorIdNum.length > 4
       ? "XXXX-XXXX-" + donorIdNum.slice(-4)
       : "XXXX-" + donorIdNum;
 
-    // Image assignment for newly posted foods
     const categoryImages = {
       Meals: "assets/images/indian-thali.jpg",
       Bakery: "assets/images/bakery-surplus.jpg",
@@ -1012,7 +966,6 @@ function initDonationForm() {
     };
     const foodImg = categoryImages[type] || "assets/images/food-relief-elderly.jpg";
 
-    // Approximate Lucknow center coordinates for new listings
     const newFood = {
       id: "f" + Date.now(),
       name: name,
@@ -1048,10 +1001,6 @@ function initDonationForm() {
   });
 }
 
-// ===================================================================
-// 7. 5-STAGE PICKUP REQUEST MODAL & STEPPER TRACKER
-// ===================================================================
-
 function openPickupModal(foodId) {
   const food = appState.foods.find((f) => f.id === foodId);
   if (!food) return;
@@ -1063,7 +1012,6 @@ function openPickupModal(foodId) {
   $("requestTitle").textContent = `Request Pickup: ${food.name}`;
   $("requestDescription").textContent = `${food.quantity} · ${food.locality || food.location}, ${food.city} · Collect before: ${formatDate(food.deadline)}`;
 
-  // Populate Select with Verified NGOs and Dharamshalas
   const select = $("requestNgoSelect");
   if (select) {
     select.innerHTML = allDirectory.map((org) => {
@@ -1071,7 +1019,6 @@ function openPickupModal(foodId) {
     }).join("");
   }
 
-  // Pre-fill requester name if signed in
   const requesterInput = $("requesterName");
   if (requesterInput) {
     requesterInput.value = appState.user ? appState.user.name : "";
@@ -1080,7 +1027,6 @@ function openPickupModal(foodId) {
   modal.showModal();
 }
 
-// Event Delegation for Pickup Request buttons
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-request-id]");
   if (btn) {
@@ -1115,7 +1061,7 @@ function initPickupHandlers() {
       assignedOrgType: chosenOrgType,
       assignedOrgPhone: chosenOrgPhone,
       requester: requester,
-      stage: 1, // Stage 1 of 5
+      stage: 1,
       stageName: "Request Created",
       volunteerName: "Assigning courier...",
       volunteerPhone: chosenOrgPhone,
@@ -1161,7 +1107,6 @@ function renderTrackingSection() {
   container.innerHTML = appState.requests.map((req) => {
     const currentStage = req.stage || 1;
 
-    // Render 5-stage stepper
     const stepperHtml = STAGES.map((s) => {
       let stateClass = "";
       if (s.num < currentStage) stateClass = "completed";
@@ -1262,10 +1207,6 @@ window.removeRequest = function (reqId) {
   showToast("Request removed.");
 };
 
-// ===================================================================
-// 8. IMPACT STATS COUNTER
-// ===================================================================
-
 function updateStats() {
   const listCountEl = $("listingCount");
   const reqCountEl = $("requestCount");
@@ -1281,16 +1222,12 @@ function updateStats() {
       totalKg += parseFloat(match[1]);
     } else {
       const matchBoxes = String(f.quantity).match(/([\d.]+)/);
-      if (matchBoxes) totalKg += parseFloat(matchBoxes[1]) * 0.45; // approx 450g per meal box
+      if (matchBoxes) totalKg += parseFloat(matchBoxes[1]) * 0.45;
     }
   });
 
   if (kgCountEl) kgCountEl.textContent = `${totalKg.toFixed(1)} kg`;
 }
-
-// ===================================================================
-// 9. FOOD SAFETY CHECKLIST
-// ===================================================================
 
 function initSafetyChecklist() {
   const checkboxes = document.querySelectorAll(".safetyCheck");
@@ -1313,10 +1250,6 @@ function initSafetyChecklist() {
     showToast("Safety checklist reset.");
   });
 }
-
-// ===================================================================
-// 10. AUTHENTICATION & DEMO SIGN-IN
-// ===================================================================
 
 function initAuth() {
   const loginBtn = $("loginBtn");
@@ -1342,13 +1275,6 @@ function initAuth() {
   });
 }
 
-// ===================================================================
-// 11. SECURE INTERNAL ADMIN DASHBOARD (RESTRICTED ACCESS)
-// ===================================================================
-
-// Master credentials for the internal demo:
-// Admin Email: admin@foodbridge.org
-// Security PIN: FB-LKO-2026
 const MASTER_ADMIN_EMAIL = "admin@foodbridge.org";
 const MASTER_ADMIN_PIN = "FB-LKO-2026";
 let adminSessionTimeout = null;
@@ -1361,7 +1287,7 @@ function openAdminGateModal() {
 }
 
 function initAdminSecurity() {
-  // Method 1: Secret Keyboard Combo (Ctrl + Shift + A or Cmd + Shift + A)
+
   window.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
       e.preventDefault();
@@ -1370,7 +1296,6 @@ function initAdminSecurity() {
     }
   });
 
-  // Method 2: Triple click on Brand Logo
   const brandLogo = $("brand-logo");
   let clickCount = 0;
   let clickTimer = null;
@@ -1387,7 +1312,6 @@ function initAdminSecurity() {
     }
   });
 
-  // Method 3: Internal Passcode Gate Form Submission
   const adminAuthForm = $("adminAuthForm");
   adminAuthForm?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1397,7 +1321,7 @@ function initAdminSecurity() {
     if (email === MASTER_ADMIN_EMAIL && pin === MASTER_ADMIN_PIN) {
       appState.adminSession = {
         authenticated: true,
-        expiresAt: Date.now() + 15 * 60 * 1000 // 15 mins timeout
+        expiresAt: Date.now() + 15 * 60 * 1000
       };
       $("adminAuthDialog")?.close();
       showAdminDashboard();
@@ -1408,7 +1332,6 @@ function initAdminSecurity() {
     }
   });
 
-  // Admin Dashboard Controls
   $("exportBtn")?.addEventListener("click", () => {
     const payload = {
       timestamp: new Date().toISOString(),
@@ -1479,7 +1402,6 @@ function renderAdminStats() {
   }
 }
 
-// Modal Dismiss buttons
 document.querySelectorAll("[data-close]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const dialogId = btn.getAttribute("data-close");
@@ -1487,7 +1409,6 @@ document.querySelectorAll("[data-close]").forEach((btn) => {
   });
 });
 
-// Mobile menu toggle
 $("menuBtn")?.addEventListener("click", () => {
   $("navLinks")?.classList.toggle("open");
 });
@@ -1497,10 +1418,6 @@ document.querySelectorAll("#navLinks a").forEach((a) => {
     $("navLinks")?.classList.remove("open");
   });
 });
-
-// ===================================================================
-// 12. INITIAL BOOTSTRAP
-// ===================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
   renderFoodCards();
@@ -1513,6 +1430,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initAuth();
   initAdminSecurity();
 
-  // Initialize Map after DOM elements are ready
   setTimeout(initInteractiveMap, 150);
 });

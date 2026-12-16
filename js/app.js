@@ -356,7 +356,6 @@ function initMotionToggle() {
   });
 }
 
-/* Feature 1: AI Food Freshness & Quality Scanner */
 function initAiScanner() {
   const dropzone = document.getElementById('scanner-dropzone');
   const fileInput = document.getElementById('food-image-input');
@@ -526,7 +525,6 @@ function initAiScanner() {
   }
 }
 
-/* Feature 2: Real-time AI Scam & Fraud Screening */
 function initAiFraudScreening() {
   const bizInput = document.getElementById('business-name');
   const phoneInput = document.getElementById('contact-phone');
@@ -634,7 +632,6 @@ function initAiFraudScreening() {
   });
 }
 
-/* Feature 3: Smart NGO & Dharamshala Matching */
 function initAiSmartMatch() {
   const form = document.getElementById('surplus-donation-form');
   const previewBtn = document.getElementById('btn-preview-match');

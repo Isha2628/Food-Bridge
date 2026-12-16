@@ -57,7 +57,6 @@ h4, h5, h6 { letter-spacing: 0; }
   padding-right: 1.5rem;
 }
 
-/* Header & Nav */
 .site-header {
   position: sticky;
   top: 0;
@@ -227,7 +226,6 @@ h4, h5, h6 { letter-spacing: 0; }
   box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4) !important;
 }
 
-/* Hero Section */
 .hero-wrap {
   padding-top: 3.5rem;
   padding-bottom: 3.5rem;
@@ -359,7 +357,6 @@ h4, h5, h6 { letter-spacing: 0; }
   color: var(--color-text-muted);
 }
 
-/* How It Works */
 .section-how {
   padding: 4.5rem 0;
   background: #FFFFFF;
@@ -442,7 +439,6 @@ h4, h5, h6 { letter-spacing: 0; }
   line-height: 1.55;
 }
 
-/* Feed & Listings */
 .section-feed {
   padding: 4.5rem 0;
   background: var(--color-canvas-bg);
@@ -587,7 +583,6 @@ h4, h5, h6 { letter-spacing: 0; }
   border: 1px solid rgba(21, 128, 61, 0.15);
 }
 
-/* Map Section */
 .section-map {
   padding: 4.5rem 0;
   background: #FFFFFF;
@@ -690,7 +685,6 @@ h4, h5, h6 { letter-spacing: 0; }
   margin-bottom: 0.25rem !important;
 }
 
-/* Impact & Dashboard */
 .section-impact {
   padding: 4.5rem 0;
   background: var(--color-canvas-bg);
@@ -748,7 +742,6 @@ h4, h5, h6 { letter-spacing: 0; }
   line-height: 1.4;
 }
 
-/* Stepper */
 .stepper-container {
   background: #FFFFFF;
   border: 1px solid var(--color-border);
@@ -839,7 +832,6 @@ h4, h5, h6 { letter-spacing: 0; }
   text-align: center;
 }
 
-/* Safety Cards */
 .section-safety {
   padding: 4.5rem 0;
   background: #FFFFFF;
@@ -886,7 +878,6 @@ h4, h5, h6 { letter-spacing: 0; }
   line-height: 1.55;
 }
 
-/* Forms */
 form {
   background: #FFFFFF;
   border: 1px solid var(--color-border);
@@ -948,7 +939,6 @@ input:invalid:not(:placeholder-shown) {
   margin-top: 0.4rem;
 }
 
-/* Tables */
 .section-log {
   padding: 4.5rem 0;
   background: var(--color-canvas-bg);
@@ -991,7 +981,6 @@ input:invalid:not(:placeholder-shown) {
   background: var(--color-primary-light);
 }
 
-/* Modals */
 .modal-window {
   background: #FFFFFF;
   border-radius: var(--radius-xl);
@@ -1037,7 +1026,6 @@ input:invalid:not(:placeholder-shown) {
   box-shadow: var(--focus-ring);
 }
 
-/* Footer */
 .site-footer {
   background: var(--color-secondary);
   color: #CBD5E1;
@@ -1101,7 +1089,6 @@ input:invalid:not(:placeholder-shown) {
   font-size: 0.8125rem;
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
   .hero-layout {
     grid-template-columns: 1fr;
@@ -1169,8 +1156,6 @@ input:invalid:not(:placeholder-shown) {
   }
 }
 
-
-/* AI Vision & Screening Suite */
 .ai-scanner-card {
   background: #FFFFFF;
   border: 1px solid var(--color-border);

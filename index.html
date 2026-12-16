@@ -6,20 +6,18 @@
   <title>FoodBridge Lucknow | Surplus Food Recovery & Community Redistribution</title>
   <meta name="description" content="Connecting banquet halls, bakeries, mandis, and donors across Lucknow with verified NGOs, Langars, and Dharamshalas for same-day food rescue.">
 
-  <!-- Google Fonts: Outfit (Display & Headings) + Plus Jakarta Sans (UI & Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Leaflet Interactive Maps CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 
-  <!-- FoodBridge Modern Stylesheet -->
   <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
-  <!-- NAVIGATION BAR -->
   <header>
     <nav class="navbar">
       <a href="#home" class="brand" id="brand-logo" title="Triple-click for Internal Admin Gate">
@@ -47,13 +45,13 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
+
     <section id="home" class="hero">
       <div class="hero-content">
         <span class="eyebrow">Less Waste, Zero Hunger · Lucknow &amp; UP</span>
         <h1>Good food deserves<br><em>a second chance.</em></h1>
         <p>
-          FoodBridge connects banquet halls, bakeries, and wholesale mandis directly with 
+          FoodBridge connects banquet halls, bakeries, and wholesale mandis directly with
           verified food-relief NGOs, community langars, and dharamshalas across Lucknow for same-day food recovery.
         </p>
         <div class="hero-cta">
@@ -75,7 +73,6 @@
       </div>
     </section>
 
-    <!-- LIVE IMPACT METRICS -->
     <section class="stats" aria-label="Impact Statistics">
       <div class="stat-item">
         <strong>1,250+</strong>
@@ -98,7 +95,6 @@
       </p>
     </section>
 
-    <!-- REAL IMPACT GALLERY: COMMUNITY IN ACTION -->
     <section class="section">
       <div class="section-header">
         <h2>Community Relief in Action</h2>
@@ -148,7 +144,6 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE MAP MODULE -->
     <section id="map-section" class="section">
       <div class="section-header">
         <h2>Interactive Lucknow Food &amp; Relief Map</h2>
@@ -170,14 +165,12 @@
       </div>
     </section>
 
-    <!-- AVAILABLE SURPLUS FOOD SECTION -->
     <section id="food" class="section tinted">
       <div class="section-header">
         <h2>Available Surplus Food in Your City</h2>
         <p>Filter fresh food by city, Lucknow locality, diet category, and urgency.</p>
       </div>
 
-      <!-- MULTI-TIER DROPDOWN FILTERS -->
       <div class="filters-bar">
         <input id="foodSearch" type="search" placeholder="Search food, banquet, area...">
 
@@ -225,7 +218,6 @@
       <p id="noFood" class="empty hidden">No matching surplus food listings found. Try clearing filters.</p>
     </section>
 
-    <!-- DONATE FOOD FORM WITH ID VERIFICATION & DARPAN REG -->
     <section id="donate" class="section">
       <div class="section-header">
         <h2>Donate Surplus Food (Donor &amp; NGO Portal)</h2>
@@ -321,10 +313,9 @@
           </div>
         </div>
 
-        <!-- GOVERNMENT ID & NGO REGISTRATION VALIDATION -->
         <div class="verification-box">
           <h4 style="margin-bottom: 12px; color: var(--green-dark);">Donor Identity &amp; NGO Verification</h4>
-          
+
           <div class="form-grid-2">
             <div class="form-group">
               <label for="donorIdType">ID Proof Type *</label>
@@ -344,7 +335,6 @@
             </div>
           </div>
 
-          <!-- NGO Darpan Verification Simulator -->
           <div class="form-group" style="margin-top: 10px;">
             <label for="ngoRegNumber">NGO Registration / NITI Aayog Darpan ID (Optional for NGOs)</label>
             <div style="display: flex; gap: 8px;">
@@ -364,14 +354,12 @@
       </form>
     </section>
 
-    <!-- TOP 10 NGOS & TOP 10 DHARAMSHALAS DIRECTORY -->
     <section id="directory" class="section tinted">
       <div class="section-header">
         <h2>Top 10 NGOs &amp; Top 10 Dharamshalas in Lucknow</h2>
         <p>Curated contact directory of verified hunger-relief organizations, shelters, and community lodges.</p>
       </div>
 
-      <!-- DIRECTORY FILTERS -->
       <div class="filters-bar" style="grid-template-columns: 2fr 1fr 1fr;">
         <input id="dirSearch" type="search" placeholder="Search organization, dharamshala, or locality...">
 
@@ -406,7 +394,6 @@
       </p>
     </section>
 
-    <!-- 5-STAGE PICKUP REQUEST TRACKER -->
     <section id="tracking" class="section">
       <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
         <div>
@@ -418,7 +405,6 @@
       <div id="trackingCards"></div>
     </section>
 
-    <!-- FOOD SAFETY CHECKLIST -->
     <section id="safety" class="section tinted">
       <div class="section-header">
         <h2>Food Safety &amp; Hygiene Standards</h2>
@@ -458,7 +444,6 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
     <section id="how" class="section">
       <div class="section-header">
         <h2>How FoodBridge Works</h2>
@@ -487,7 +472,6 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -507,18 +491,13 @@
 
     <div class="footer-bottom">
       <span>© 2026 FoodBridge Foundation · Non-commercial Social Initiative</span>
-      <!-- INTERNAL ADMIN ACCESS SECRET TRIGGER -->
+
       <span class="admin-lock-hint" onclick="openAdminGateModal()" title="Admin Security Gate">
         Staff Administration
       </span>
     </div>
   </footer>
 
-  <!-- ===================================================================
-       MODAL DIALOGS
-       =================================================================== -->
-
-  <!-- 1. DEMO SIGN-IN MODAL -->
   <dialog id="loginDialog" class="modal">
     <div class="modal-header">
       <h2>Sign In / Select Role</h2>
@@ -542,7 +521,6 @@
     </form>
   </dialog>
 
-  <!-- 2. PICKUP REQUEST MODAL -->
   <dialog id="requestDialog" class="modal">
     <div class="modal-header">
       <h2 id="requestTitle">Request Pickup</h2>
@@ -564,7 +542,6 @@
     <button id="confirmRequestBtn" class="btn full">Confirm &amp; Dispatch Pickup</button>
   </dialog>
 
-  <!-- 3. INTERNAL ADMIN PASSCODE GATE (RESTRICTED TO ADMINS ONLY) -->
   <dialog id="adminAuthDialog" class="modal">
     <div class="modal-header">
       <h2>Internal Staff Gate</h2>
@@ -588,7 +565,6 @@
     </form>
   </dialog>
 
-  <!-- 4. SECURE ADMIN DASHBOARD MODAL -->
   <dialog id="adminDialog" class="modal" style="width: min(720px, 94%);">
     <div class="modal-header">
       <h2>FoodBridge Central Administration</h2>
@@ -606,12 +582,10 @@
     </div>
   </dialog>
 
-  <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast" class="toast" role="status"></div>
 
-  <!-- Leaflet Interactive Maps JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <!-- FoodBridge Modern JavaScript Application -->
+
   <script src="script.js"></script>
 </body>
 </html>
